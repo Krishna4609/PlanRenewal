@@ -18,7 +18,7 @@ export default function VerifyEmailPage() {
 
     const verify = async () => {
       try {
-        const res = await axios.post('http://localhost:5000/auth/verify-email', { token });
+        const res = await axios.post('http://127.0.0.1:5000/auth/verify-email', { token });
         setStatus('success');
         setMessage(res.data.message);
       } catch (err: any) {

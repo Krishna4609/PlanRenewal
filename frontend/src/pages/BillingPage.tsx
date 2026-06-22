@@ -12,7 +12,7 @@ export default function BillingPage() {
 
   const fetchSub = async () => {
     try {
-      const res = await axios.get(`http://localhost:5000/subscription?userId=${user?.id}`);
+      const res = await axios.get(`http://127.0.0.1:5000/subscription?userId=${user?.id}`);
       setSub(res.data);
     } catch (e) {
       console.error(e);
@@ -28,7 +28,7 @@ export default function BillingPage() {
   const recoverPayment = async () => {
     if (!sub) return;
     try {
-      await axios.post('http://localhost:5000/subscription/update-payment', { subscriptionId: sub.id });
+      await axios.post('http://127.0.0.1:5000/subscription/update-payment', { subscriptionId: sub.id });
       fetchSub();
     } catch (e) {
       console.error(e);

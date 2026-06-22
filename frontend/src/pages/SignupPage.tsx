@@ -19,7 +19,7 @@ export default function SignupPage() {
     setLoading(true);
 
     try {
-      const res = await axios.post('http://localhost:5000/auth/signup', { email, name, password });
+      const res = await axios.post('http://127.0.0.1:5000/auth/signup', { email, name, password });
       setSuccess(res.data.message);
       // Don't navigate, show the success message so they know to check email
     } catch (err: any) {

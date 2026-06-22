@@ -12,8 +12,8 @@ export default function AdminPage() {
   const fetchData = async () => {
     try {
       const [subRes, timeRes] = await Promise.all([
-        axios.get(`http://localhost:5000/subscription?userId=${user?.id}`),
-        axios.get(`http://localhost:5000/admin/time`)
+        axios.get(`http://127.0.0.1:5000/subscription?userId=${user?.id}`),
+        axios.get(`http://127.0.0.1:5000/admin/time`)
       ]);
       setSub(subRes.data);
       setSimulatedDate(new Date(timeRes.data.simulatedCurrentDate).toLocaleString());
@@ -28,28 +28,28 @@ export default function AdminPage() {
 
   const simulateSuccess = async () => {
     setLoading(true);
-    await axios.post('http://localhost:5000/admin/simulate-success', { subscriptionId: sub.id });
+    await axios.post('http://127.0.0.1:5000/admin/simulate-success', { subscriptionId: sub.id });
     await fetchData();
     setLoading(false);
   };
 
   const simulateFailure = async () => {
     setLoading(true);
-    await axios.post('http://localhost:5000/admin/simulate-failure', { subscriptionId: sub.id });
+    await axios.post('http://127.0.0.1:5000/admin/simulate-failure', { subscriptionId: sub.id });
     await fetchData();
     setLoading(false);
   };
 
   const advanceTime = async (days: number) => {
     setLoading(true);
-    await axios.post('http://localhost:5000/admin/advance-time', { days });
+    await axios.post('http://127.0.0.1:5000/admin/advance-time', { days });
     await fetchData();
     setLoading(false);
   };
 
   const resetTime = async () => {
     setLoading(true);
-    await axios.post('http://localhost:5000/admin/reset');
+    await axios.post('http://127.0.0.1:5000/admin/reset');
     await fetchData();
     setLoading(false);
   };
